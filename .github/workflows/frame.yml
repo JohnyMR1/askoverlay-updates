@@ -8,13 +8,15 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Verify and publish signed Frame APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           apk=AskOverlay-Frame-1.4.5.apk
-          gh api "repos/$GITHUB_REPOSITORY/contents/$apk?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > "$apk"
           echo "ecf6438956fa0ceb18d55b4547498156bb8e577a0a2f3dbea4020243ea08ad40  $apk" | sha256sum -c -
           if ! gh release view frame-v1.4.5 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create frame-v1.4.5 "$apk" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title 'AskOverlay Frame 1.4.5' --notes 'Separate Frame edition for Android 11+. Tap the camera for a screenshot or hold to select up to six areas. Requires the Frame accessibility service. Signature verified. Device testing pending.'

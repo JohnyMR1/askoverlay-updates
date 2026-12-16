@@ -1,7 +1,7 @@
-name: Publish AskOverlay Frame 1.4.5
+name: Release AskOverlay Frame 1.4.6
 on:
   push:
-    branches: [publish-frame-1.4.5]
+    branches: [publish-frame-1.4.6]
 permissions:
   contents: write
 jobs:
@@ -11,14 +11,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify and publish signed Frame APK
+      - name: Verify and publish Frame 1.4.6
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          apk=AskOverlay-Frame-1.4.5.apk
-          echo "ecf6438956fa0ceb18d55b4547498156bb8e577a0a2f3dbea4020243ea08ad40  $apk" | sha256sum -c -
-          if ! gh release view frame-v1.4.5 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release create frame-v1.4.5 "$apk" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title 'AskOverlay Frame 1.4.5' --notes 'Separate Frame edition for Android 11+. Tap the camera for a screenshot or hold to select up to six areas. Requires the Frame accessibility service. Signature verified. Device testing pending.'
-          fi
-          gh release view frame-v1.4.5 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fx "$apk"
+          echo '100f76781bcc9cde5576d5ef993fbc944818c663ce4da49d06f0ee4e9ae622ff  AskOverlay-Frame-1.4.6.apk' | sha256sum -c -
+          gh release create frame-v1.4.6 AskOverlay-Frame-1.4.6.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title 'AskOverlay Frame 1.4.6' --notes 'Standalone Frame edition for Android 11+. Set up your provider before pinning another app. Tap the camera to send a full screenshot and typed prompt immediately to that provider. Hold to select areas before sending. Chat uses the built-in keyboard and stays in the overlay. Original icon restored. Signature verified. Pinned-app behavior has not been tested on a device.'
+          gh release view frame-v1.4.6 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort > "$RUNNER_TEMP/assets"
+          printf '%s\n' AskOverlay-Frame-1.4.6.apk | sort | diff - "$RUNNER_TEMP/assets"

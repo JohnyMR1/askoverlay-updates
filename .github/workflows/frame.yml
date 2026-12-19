@@ -1,7 +1,7 @@
-name: Release AskOverlay Frame 1.4.10
+name: Release AskOverlay Frame 1.5.0
 on:
   push:
-    branches: [publish-frame-1.4.10]
+    branches: [publish-frame-1.5.0]
 permissions:
   contents: write
 jobs:
@@ -11,12 +11,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Verify and publish Frame 1.4.10
+      - name: Verify and publish Frame 1.5.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          echo 'd9f3919404c8d6754ae2b99e0d6bba1786392cc5eb9e13aa0ae2da09eeeee6a0  AskOverlay-Frame-1.4.10.apk' | sha256sum -c -
-          gh release create frame-v1.4.10 AskOverlay-Frame-1.4.10.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title 'AskOverlay Frame 1.4.10' --notes 'Blue design with a new flowing wave background. Stronger protection: the app now refuses to run if it was modified and re-signed, backups and device transfer are off, and only built-in certificate authorities are trusted. Connections saved by 1.4.8 and the first 1.4.10 are kept when updating. Unlock keys and in-app updates work as before. Checked on an Android 14 emulator; not yet tested on a real phone.'
-          gh release view frame-v1.4.10 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort > "$RUNNER_TEMP/assets"
-          printf '%s\n' AskOverlay-Frame-1.4.10.apk | sort | diff - "$RUNNER_TEMP/assets"
+          echo 'f418612340d6151e2c3ac19f8f44475ec5cf0e3ad871bb4b85a2f601317dc6d4  AskOverlay-Frame-1.5.0.apk' | sha256sum -c -
+          gh release create frame-v1.5.0 AskOverlay-Frame-1.5.0.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title 'AskOverlay Frame 1.5.0' --notes 'Blue design with a flowing wave background. The app refuses to run if it was modified and re-signed, backups and device transfer are off, and only built-in certificate authorities are trusted. Connections saved by 1.4.8 and 1.4.9 are kept when updating. Unlock keys and in-app updates work as before. Checked on an Android 14 emulator; not yet tested on a real phone.'
+          gh release view frame-v1.5.0 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort > "$RUNNER_TEMP/assets"
+          printf '%s\n' AskOverlay-Frame-1.5.0.apk | sort | diff - "$RUNNER_TEMP/assets"

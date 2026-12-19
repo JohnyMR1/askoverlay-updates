@@ -1,7 +1,7 @@
-name: Release AskOverlay Frame 1.4.6
+name: Release AskOverlay Frame 1.4.8
 on:
   push:
-    branches: [publish-frame-1.4.6]
+    branches: [publish-frame-1.4.8]
 permissions:
   contents: write
 jobs:
@@ -11,12 +11,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify and publish Frame 1.4.6
+      - name: Verify and publish Frame 1.4.8
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          echo '100f76781bcc9cde5576d5ef993fbc944818c663ce4da49d06f0ee4e9ae622ff  AskOverlay-Frame-1.4.6.apk' | sha256sum -c -
-          gh release create frame-v1.4.6 AskOverlay-Frame-1.4.6.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title 'AskOverlay Frame 1.4.6' --notes 'Standalone Frame edition for Android 11+. Set up your provider before pinning another app. Tap the camera to send a full screenshot and typed prompt immediately to that provider. Hold to select areas before sending. Chat uses the built-in keyboard and stays in the overlay. Original icon restored. Signature verified. Pinned-app behavior has not been tested on a device.'
-          gh release view frame-v1.4.6 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort > "$RUNNER_TEMP/assets"
-          printf '%s\n' AskOverlay-Frame-1.4.6.apk | sort | diff - "$RUNNER_TEMP/assets"
+          echo 'ecc3742e1e22c7e4da6663228e71a2dd61e2fc43e9be6c6f65c001f059ea8db9  AskOverlay-Frame-1.4.8.apk' | sha256sum -c -
+          gh release create frame-v1.4.8 AskOverlay-Frame-1.4.8.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title 'AskOverlay Frame 1.4.8' --notes 'New look: Onest and JetBrains Mono fonts, refreshed colours, buttons, cards, keyboard icons and chat panel. Saved connections and API keys are now encrypted on the phone. The code is shrunk and obfuscated. Unlock keys and in-app updates work as before. Started and checked on an Android 14 emulator; not yet tested on a real phone.'
+          gh release view frame-v1.4.8 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort > "$RUNNER_TEMP/assets"
+          printf '%s\n' AskOverlay-Frame-1.4.8.apk | sort | diff - "$RUNNER_TEMP/assets"

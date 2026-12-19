@@ -1,22 +1,22 @@
-name: Release AskOverlay Frame 1.4.9
+name: Release AskOverlay Frame 1.4.10
 on:
   push:
-    branches: [publish-frame-1.4.9]
+    branches: [publish-frame-1.4.10]
 permissions:
   contents: write
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Verify and publish Frame 1.4.9
+      - name: Verify and publish Frame 1.4.10
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          echo 'bead16459ff017bea2a2fc874d0637fc0a1427a41cad926ee6d8a0c8b142f2ea  AskOverlay-Frame-1.4.9.apk' | sha256sum -c -
-          gh release create frame-v1.4.9 AskOverlay-Frame-1.4.9.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title 'AskOverlay Frame 1.4.9' --notes 'Black glass design: pure black pages, translucent cards, white pill buttons without outlines, a background that drifts as you scroll, and a new logo. Unlock keys and in-app updates work as before. Started and checked on an Android 14 emulator; not yet tested on a real phone.'
-          gh release view frame-v1.4.9 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort > "$RUNNER_TEMP/assets"
-          printf '%s\n' AskOverlay-Frame-1.4.9.apk | sort | diff - "$RUNNER_TEMP/assets"
+          echo 'd9f3919404c8d6754ae2b99e0d6bba1786392cc5eb9e13aa0ae2da09eeeee6a0  AskOverlay-Frame-1.4.10.apk' | sha256sum -c -
+          gh release create frame-v1.4.10 AskOverlay-Frame-1.4.10.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title 'AskOverlay Frame 1.4.10' --notes 'Blue design with a new flowing wave background. Stronger protection: the app now refuses to run if it was modified and re-signed, backups and device transfer are off, and only built-in certificate authorities are trusted. Connections saved by 1.4.8 and the first 1.4.10 are kept when updating. Unlock keys and in-app updates work as before. Checked on an Android 14 emulator; not yet tested on a real phone.'
+          gh release view frame-v1.4.10 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort > "$RUNNER_TEMP/assets"
+          printf '%s\n' AskOverlay-Frame-1.4.10.apk | sort | diff - "$RUNNER_TEMP/assets"

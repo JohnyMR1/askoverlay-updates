@@ -1,7 +1,7 @@
-name: Release AskOverlay Frame 1.5.1
+name: Release AskOverlay Frame 1.5.2
 on:
   push:
-    branches: [publish-frame-1.5.1]
+    branches: [publish-frame-1.5.2]
 permissions:
   contents: write
 jobs:
@@ -11,12 +11,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Verify and publish Frame 1.5.1
+      - name: Verify and publish Frame 1.5.2
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          echo '4d85bc3ad618782c201f815c570625644a039e6051e13a7d913b24fca0f887fc  AskOverlay-Frame-1.5.1.apk' | sha256sum -c -
-          gh release create frame-v1.5.1 AskOverlay-Frame-1.5.1.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title 'AskOverlay Frame 1.5.1' --notes 'New look: larger titles, more space, fewer buttons, and a background of moving silk ribbons. Tap the device code to copy it. Unlock keys, saved connections and in-app updates work as before.'
-          gh release view frame-v1.5.1 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort > "$RUNNER_TEMP/assets"
-          printf '%s\n' AskOverlay-Frame-1.5.1.apk | sort | diff - "$RUNNER_TEMP/assets"
+          echo 'e4cb35ea83604954a8cd50ad63121062a95b3cd5527fa25979f5e00fc88e911e  AskOverlay-Frame-1.5.2.apk' | sha256sum -c -
+          gh release create frame-v1.5.2 AskOverlay-Frame-1.5.2.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title 'AskOverlay Frame 1.5.2' --notes 'Springy switches, sliding screens at the highest refresh rate of your phone, and a background that runs under the bottom bar. Unlock keys, saved connections and in-app updates work as before.'
+          gh release view frame-v1.5.2 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort > "$RUNNER_TEMP/assets"
+          printf '%s\n' AskOverlay-Frame-1.5.2.apk | sort | diff - "$RUNNER_TEMP/assets"

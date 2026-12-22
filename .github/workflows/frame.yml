@@ -1,7 +1,7 @@
-name: Release AskOverlay Frame 1.5.0
+name: Release AskOverlay Frame 1.5.1
 on:
   push:
-    branches: [publish-frame-1.5.0]
+    branches: [publish-frame-1.5.1]
 permissions:
   contents: write
 jobs:
@@ -11,12 +11,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Verify and publish Frame 1.5.0
+      - name: Verify and publish Frame 1.5.1
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          echo 'f418612340d6151e2c3ac19f8f44475ec5cf0e3ad871bb4b85a2f601317dc6d4  AskOverlay-Frame-1.5.0.apk' | sha256sum -c -
-          gh release create frame-v1.5.0 AskOverlay-Frame-1.5.0.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title 'AskOverlay Frame 1.5.0' --notes 'Blue design with a flowing wave background. The app refuses to run if it was modified and re-signed, backups and device transfer are off, and only built-in certificate authorities are trusted. Connections saved by 1.4.8 and 1.4.9 are kept when updating. Unlock keys and in-app updates work as before. Checked on an Android 14 emulator; not yet tested on a real phone.'
-          gh release view frame-v1.5.0 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort > "$RUNNER_TEMP/assets"
-          printf '%s\n' AskOverlay-Frame-1.5.0.apk | sort | diff - "$RUNNER_TEMP/assets"
+          echo '4d85bc3ad618782c201f815c570625644a039e6051e13a7d913b24fca0f887fc  AskOverlay-Frame-1.5.1.apk' | sha256sum -c -
+          gh release create frame-v1.5.1 AskOverlay-Frame-1.5.1.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title 'AskOverlay Frame 1.5.1' --notes 'New look: larger titles, more space, fewer buttons, and a background of moving silk ribbons. Tap the device code to copy it. Unlock keys, saved connections and in-app updates work as before.'
+          gh release view frame-v1.5.1 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort > "$RUNNER_TEMP/assets"
+          printf '%s\n' AskOverlay-Frame-1.5.1.apk | sort | diff - "$RUNNER_TEMP/assets"
